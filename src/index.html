@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chlorofile: a desktop for your plants</title>
+<meta name="author" content="Syed Muhammad Tayyab">
+<meta name="theme-color" content="#bfe6ff">
+<link rel="canonical" href="https://syed-muhammad-tayyab.github.io/Chlorofile-Plant-Desktop/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syed-muhammad-tayyab.github.io/Chlorofile-Plant-Desktop/">
+<meta property="og:title" content="Chlorofile: a desktop for your plants">
+<meta property="og:description" content="Add your houseplants, see who needs water, check your light and find out what is wrong with the yellow one.">
+<meta property="og:image" content="https://syed-muhammad-tayyab.github.io/Chlorofile-Plant-Desktop/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Add your houseplants, see who needs water, check your light and find out what is wrong with the yellow one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f8a3f'/%3E%3Cpath d='M8 24C6 12 14 7 26 7c0 12-6 19-18 17zm0 0L19 13' fill='%23fff' stroke='%231f8a3f' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<nav id="bar" aria-label="Main">
+  <a class="ic" href="#top" aria-label="Chlorofile, top"><svg viewBox="0 0 32 32"><path d="M7 25C5 12 13 6 27 6c0 13-7 21-20 19z"/><path d="M7 25 20 12"/></svg><b>Chlorofile</b></a>
+  <ul><li><a href="#desk">Apps</a></li><li><a href="#lib">Plants</a></li><li><a href="#faq">Help</a></li><li><a href="#price">Plans</a></li></ul>
+  <a class="by" href="https://syed-m-tayyab-portfolio.netlify.app/" target="_blank" rel="noopener">Developed by Syed Muhammad Tayyab</a>
+  <span class="st" id="wet" title="How watered your plants are"><i></i><em></em></span><time id="clock"></time>
+</nav>
+
+<div id="notes" aria-live="polite"></div>
+
+<main id="top">
+<header id="hero"><div class="pin">
+  <div class="say">
+    <div class="on"><h1>A desktop for your plants</h1><p>Who they are, what they need, and who is about to cause trouble.</p></div>
+    <div><h2>Reminders that know the season</h2><p>Plants drink less in winter. Your dates move by themselves.</p></div>
+    <div><h2>A doctor that asks one question</h2><p>Pick the symptom, feel the soil, get a plain answer.</p></div>
+    <div><h2>A light check with no gadget</h2><p>Tell it which way your window faces and how far away the pot is.</p></div>
+  </div>
+  <form class="win" id="new"><div class="tb"><span><i></i><i></i><i></i></span></div>
+    <div class="nb"><img id="n-img" alt=""><h2>Add your first plant</h2>
+    <label>What is it<select id="n-k"></select></label>
+    <label>What do you call it<input id="n-n" maxlength="18" placeholder="Big Steve"></label>
+    <fieldset><legend>Its window faces</legend><div class="seg" id="n-w"></div></fieldset>
+    <button class="btn">Put it on my desk</button></div>
+    <div class="ok" hidden><img alt=""><h2></h2><p></p><button type="button" class="btn">Add another</button><a href="#desk" class="lk">Open its file</a></div>
+  </form>
+</div></header>
+
+<section id="desk"><h2 class="big">Everything on one desk</h2><p class="lead">Go on, drag the windows around. It all works.</p>
+  <div class="mon"><img src="img/wall.webp" alt="" class="wall"><div id="wins"></div><div class="icons" id="icons"></div></div>
+</section>
+
+<section id="lib"><div class="hh"><div><h2 class="big">Ten that forgive you</h2><p class="lead">Common, cheerful and hard to kill. Mostly.</p></div><p class="ar"><button data-go="-1" aria-label="Previous plants">←</button><button data-go="1" aria-label="More plants">→</button></p></div><ul id="strip" tabindex="0" aria-label="Plant library"></ul></section>
+
+<section id="faq"><div class="win mail"><div class="tb"><span><i></i><i></i><i></i></span><b>Inbox</b></div><div class="mb"><ul id="ml"></ul><article id="ma" aria-live="polite"></article></div></div></section>
+
+<section id="look"><h2><span>Look.</span><span>Water.</span><span>Leave it alone.</span></h2></section>
+
+<section id="price"><h2 class="big">Plans that grow</h2><ul>
+  <li class="win"><div class="tb"><span><i></i><i></i><i></i></span><b>Cutting</b></div><div><p class="p">Free</p><p>For the one plant you were given.</p><ul><li>Three plants</li><li>Water reminders</li><li>Light check</li></ul><button class="btn" data-plan="Cutting">Start free</button></div></li>
+  <li class="win"><div class="tb"><span><i></i><i></i><i></i></span><b>Houseplant</b></div><div><p class="p">Rs 250 <small>a month</small></p><p>For people who now own a mister.</p><ul><li>Unlimited plants</li><li>The doctor, any time</li><li>Share with your flatmates</li></ul><button class="btn" data-plan="Houseplant">Choose Houseplant</button></div></li>
+  <li class="win"><div class="tb"><span><i></i><i></i><i></i></span><b>Greenhouse</b></div><div><p class="p">Rs 900 <small>a month</small></p><p>For cafés, offices and the obsessed.</p><ul><li>Several rooms</li><li>Watering rota for a team</li><li>Printed pot labels</li></ul><button class="btn" data-plan="Greenhouse">Choose Greenhouse</button></div></li></ul><p class="pn" id="pn" role="status">Sample prices. Nothing is charged from this page.</p></section>
+
+<section id="wall"><h2 class="big">Messages from the plants</h2><div class="mq"><ul id="w1"></ul></div><div class="mq rev"><ul id="w2"></ul></div></section>
+
+<section id="off"><div class="win dlg"><div class="tb"><span><i></i><i></i><i></i></span></div><div><img src="img/monstera.webp" alt="A monstera in a terracotta pot"><h2>Shut down and go water something?</h2><p>Your plants will still be here. Some of them literally cannot leave.</p><div class="bs"><button class="btn gh" id="b-back">Stay a bit longer</button><button class="btn" id="b-off">Shut down</button></div></div></div></section>
+</main>
+
+<footer><div><b>Chlorofile</b><p>© 2026</p></div><div class="me"><p>Developed by</p><a class="btn" href="https://syed-m-tayyab-portfolio.netlify.app/" target="_blank" rel="noopener">Syed Muhammad Tayyab</a><a class="lk" href="https://syed-m-tayyab-portfolio.netlify.app/" target="_blank" rel="noopener">syed-m-tayyab-portfolio.netlify.app</a><a class="lk" href="https://github.com/Syed-Muhammad-Tayyab" target="_blank" rel="noopener">GitHub: Syed-Muhammad-Tayyab</a></div></footer>
+
+<div id="dock" role="toolbar" aria-label="Dock"></div>
+<button id="crt" hidden><span>It is now safe to go outside.</span><small>Click to wake up</small></button>
+<script src="app.js"></script>
+</body>
+</html>

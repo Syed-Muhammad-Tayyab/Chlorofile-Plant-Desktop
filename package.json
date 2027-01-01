@@ -1,0 +1,26 @@
+{
+  "name": "chlorofile-plant-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chlorofile, a website that works like a computer desktop for houseplants: draggable windows, a watering calendar, a light check, a plant doctor and a 3D monstera that grows as you scroll",
+  "type": "module",
+  "license": "MIT",
+  "author": "Syed Muhammad Tayyab (https://syed-m-tayyab-portfolio.netlify.app/)",
+  "homepage": "https://syed-muhammad-tayyab.github.io/Chlorofile-Plant-Desktop/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Syed-Muhammad-Tayyab/Chlorofile-Plant-Desktop.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
